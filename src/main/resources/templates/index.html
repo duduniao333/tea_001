@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唐山师范学院教师花名册</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .data-table {
+            width: 100%;
+            min-width: 2000px; /* 表格足够宽，显示所有字段不挤 */
+            border-collapse: collapse;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div class="header-top">
+            <h1>唐山师范学院教师花名册</h1>
+        </div>
+    </header>
+
+    <div class="toolbar">
+        <form class="search-form" th:action="@{/search}" method="get">
+            <input type="text" name="keyword" th:value="${keyword}" placeholder="搜索姓名、部门、职称、学历...">
+            <button type="submit" class="btn btn-search">查询</button>
+            <a th:href="@{/}" class="btn btn-reset">重置</a>
+        </form>
+        <div class="toolbar-actions">
+            <a th:href="@{/add}" class="btn btn-primary">新增教师</a>
+            <button id="batchDeleteBtn" class="btn btn-danger" onclick="batchDelete()">批量删除</button>
+            <button class="btn btn-primary" onclick="showBatchInsert()">批量导入</button>
+            <button class="btn btn-stat" onclick="goToStatistics()">统计报表</button>
+        </div>
+    </div>
+
+    <div class="filter-bar">
+        <form th:action="@{/filter}" method="get" class="filter-form" autocomplete="off">
+            <input type="hidden" name="ids" id="filterIds">
+            <input type="hidden" name="keyword" th:value="${keyword}">
+
+            <label>参加工作时间段：</label>
+            <div class="date-input-group">
+                <input
+                        type="text"
+                        name="startDate"
+                        th:value="${startDate}"
+                        placeholder="起始日期"
+                        pattern="\d{4}-\d{2}-\d{2}"
+                        title="请输入 yyyy-MM-dd 格式的日期，例如：2000-01-01"
+                        class="form-date-input"
+                >
+                <span class="date-separator">至</span>
+                <input
+                        type="text"
+                        name="endDate"
+                        th:value="${endDate}"
+                        placeholder="结束日期"
+                        pattern="\d{4}-\d{2}-\d{2}"
+                        title="请输入 yyyy-MM-dd 格式的日期，例如：2000-01-01"
+                        class="form-date-input"
+                >
+            </div>
+
+            <button type="submit" class="btn btn-filter" onclick="setFilterIds()">筛选</button>
+            <a th:href="@{/}" class="btn btn-reset">清除筛选</a>
+        </form>
+    </div>
+
+    <div class="selection-info" id="selectionInfo" style="display:none;">
+        <span id="selectionCount">已选择 0 项</span>
+        <a href="javascript:void(0)" onclick="clearSelection()">清除选择</a>
+    </div>
+
+
+    <table class="data-table">
+        <thead>
+        <tr>
+            <th><input type="checkbox" id="selectAll" onchange="toggleAll(this)"></th>
+            <th>序号</th>
+            <th>姓名</th>
+            <th>性别</th>
+            <th>单位</th>
+            <th>部门</th>
+            <th>民族</th>
+            <th>出生日期</th>
+            <th>参加工作日期</th>
+            <th>学历</th>
+            <th>毕业院校</th>
+            <th>专业</th>
+            <th>学位</th>
+            <th>职称</th>
+            <th>职称取得日期</th>
+            <th>党政职务</th>
+            <th>任职日期</th>
+            <th>行政级别</th>
+            <th>级别日期</th>
+            <th>人员类别</th>
+            <th>政治面貌</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="staff, stat : ${staffList}">
+            <td><input type="checkbox" class="row-check" th:value="${staff.id}" onchange="updateSelection()"></td>
+            <td th:text="${stat.index + 1}">1</td>
+            <td><a th:href="@{/detail/{id}(id=${staff.id})}" class="name-link" th:text="${staff.name}">姓名</a></td>
+            <td th:text="${staff.gender}">性别</td>
+            <td th:text="${staff.unit}">单位</td>
+            <td th:text="${staff.department}">部门</td>
+            <td th:text="${staff.ethnicity}">民族</td>
+            <td th:text="${staff.birthDate}">出生日期</td>
+            <td th:text="${staff.workDate}">工作日期</td>
+            <td th:text="${staff.education}">学历</td>
+            <td th:text="${staff.graduateSchool}">毕业院校</td>
+            <td th:text="${staff.major}">专业</td>
+            <td th:text="${staff.degree}">学位</td>
+            <td th:text="${staff.title}">职称</td>
+            <td th:text="${staff.titleDate}">职称日期</td>
+            <td th:text="${staff.politicalPost}">党政职务</td>
+            <td th:text="${staff.postDate}">任职日期</td>
+            <td th:text="${staff.adminLevel}">行政级别</td>
+            <td th:text="${staff.levelDate}">级别日期</td>
+            <td th:text="${staff.staffType}">人员类别</td>
+            <td th:text="${staff.politicalStatus}">政治面貌</td>
+            <td class="actions">
+                <a th:href="@{/edit/{id}(id=${staff.id})}" class="btn btn-sm btn-edit">编辑</a>
+                <a href="javascript:void(0)" class="btn btn-sm btn-danger" th:onclick="'deleteStaff(' + ${staff.id} + ')'">删除</a>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(staffList)}">
+            <td colspan="22" class="empty-row">暂无数据</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="footer-info">
+        <span th:if="${staffList != null}">共 <strong th:text="${#lists.size(staffList)}">0</strong> 条记录</span>
+    </div>
+</div>
+
+<div id="batchInsertModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>批量导入教师数据</h3>
+            <span class="close" onclick="closeBatchInsert()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <p>请粘贴 CSV 格式数据（不含表头），每行一个教师，字段用逗号分隔：</p>
+            <p class="hint">格式：单位,部门,姓名,性别,民族,出生日期,参加工作日期,学历,毕业院校,专业,学位,职称,职称日期,党政职务,任职日期,行政级别,级别日期,人员类别,政治面貌</p>
+            <textarea id="csvData" rows="8" placeholder="唐山师范学院,计算机系,张三,男,汉族,1990-01-01,2015-09-01,硕士,清华大学,计算机,硕士,讲师,2020-07-01,无,,无,,事业编制,群众"></textarea>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="submitBatchInsert()">提交导入</button>
+                <button class="btn" onclick="closeBatchInsert()">取消</button>
+            </div>
+            <div id="batchResult" class="result-msg"></div>
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

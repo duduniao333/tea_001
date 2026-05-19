@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit} ? '编辑教师' : '新增教师'"> - 唐山师范学院教师花名册</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div class="header-top">
+            <h1>唐山师范学院教师花名册</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a th:href="@{/}">首页</a> / <span th:text="${isEdit} ? '编辑教师' : '新增教师'">新增教师</span>
+    </div>
+
+    <div class="form-card">
+        <h2 th:text="${isEdit} ? '编辑教师信息' : '新增教师信息'" class="form-title">新增教师信息</h2>
+        <form th:action="@{/save}" method="post" th:object="${staff}">
+            <input type="hidden" th:field="*{id}" th:if="${isEdit}">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>单位</label>
+                    <input type="text" th:field="*{unit}" required>
+                </div>
+                <div class="form-group">
+                    <label>部门</label>
+                    <input type="text" th:field="*{department}" required>
+                </div>
+                <div class="form-group">
+                    <label>姓名</label>
+                    <input type="text" th:field="*{name}" required>
+                </div>
+                <div class="form-group">
+                    <label>性别</label>
+                    <select th:field="*{gender}" required>
+                        <option value="">请选择</option>
+                        <option value="男">男</option>
+                        <option value="女">女</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>民族</label>
+                    <input type="text" th:field="*{ethnicity}">
+                </div>
+                <div class="form-group">
+                    <label>出生日期</label>
+                    <input type="date" th:field="*{birthDate}">
+                </div>
+                <div class="form-group">
+                    <label>参加工作日期</label>
+                    <input type="date" th:field="*{workDate}">
+                </div>
+                <div class="form-group">
+                    <label>学历</label>
+                    <input type="text" th:field="*{education}">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>毕业院校</label>
+                    <input type="text" th:field="*{graduateSchool}">
+                </div>
+                <div class="form-group">
+                    <label>专业</label>
+                    <input type="text" th:field="*{major}">
+                </div>
+                <div class="form-group">
+                    <label>学位</label>
+                    <input type="text" th:field="*{degree}" placeholder="学士/硕士/博士">
+                </div>
+                <div class="form-group">
+                    <label>职称</label>
+                    <input type="text" th:field="*{title}" placeholder="教授/副教授/讲师/助教">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>职称取得日期</label>
+                    <input type="date" th:field="*{titleDate}">
+                </div>
+                <div class="form-group">
+                    <label>党政职务</label>
+                    <input type="text" th:field="*{politicalPost}">
+                </div>
+                <div class="form-group">
+                    <label>任职日期</label>
+                    <input type="date" th:field="*{postDate}">
+                </div>
+                <div class="form-group">
+                    <label>行政级别</label>
+                    <input type="text" th:field="*{adminLevel}">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>级别日期</label>
+                    <input type="date" th:field="*{levelDate}">
+                </div>
+                <div class="form-group">
+                    <label>人员类别</label>
+                    <input type="text" th:field="*{staffType}">
+                </div>
+                <div class="form-group">
+                    <label>政治面貌</label>
+                    <input type="text" th:field="*{politicalStatus}">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a th:href="@{/}" class="btn">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

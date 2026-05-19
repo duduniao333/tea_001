@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师结构统计报表 - 唐山师范学院教师花名册</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <div class="header-top">
+            <h1>唐山师范学院教师花名册</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a th:href="@{/}">首页</a> / 教师结构统计报表
+    </div>
+
+    <div class="stat-filter-bar">
+        <form th:action="@{/statistics}" method="get" class="filter-form" autocomplete="off">
+            <input type="hidden" name="ids" th:value="${selectedIds}">
+            <label>参加工作时间段：</label>
+            <input type="date" name="startDate" th:value="${startDate}">
+            <span>至</span>
+            <input type="date" name="endDate" th:value="${endDate}">
+            <button type="submit" class="btn btn-filter">筛选统计</button>
+            <a th:href="@{/statistics}" class="btn btn-reset">重置</a>
+        </form>
+    </div>
+
+    <div class="stat-card">
+        <h2 class="stat-title">教师结构统计表</h2>
+        <div class="table-wrapper">
+            <table class="stat-table">
+                <thead>
+                <tr>
+                    <th rowspan="2">专业技术职务</th>
+                    <th rowspan="2">人数合计</th>
+                    <th colspan="7">年龄结构</th>
+                    <th colspan="2">学位结构</th>
+                </tr>
+                <tr>
+                    <th>35岁以下</th>
+                    <th>35至39岁</th>
+                    <th>40至44岁</th>
+                    <th>45至49岁</th>
+                    <th>50至54岁</th>
+                    <th>55至59岁</th>
+                    <th>60岁及以上</th>
+                    <th>博士学位教师</th>
+                    <th>硕士学位教师</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(rows)}">
+                    <td colspan="11" class="empty-row">暂无统计数据</td>
+                </tr>
+                <tr th:each="row : ${rows}" th:unless="${#lists.isEmpty(rows)}">
+                    <td th:text="${row.titleLevel} ?: '—'" class="title-cell">—</td>
+                    <td th:text="${row.totalCount} ?: 0" class="count-cell">0</td>
+                    <td th:text="${row.ageUnder35} ?: 0" class="count-cell">0</td>
+                    <td th:text="${row.age35to39} ?: 0" class="count-cell">0</td>
+                    <td th:text="${row.age40to44} ?: 0" class="count-cell">0</td>
+                    <td th:text="${row.age45to49} ?: 0" class="count-cell">0</td>
+                    <td th:text="${row.age50to54} ?: 0" class="count-cell">0</td>
+                    <td th:text="${row.age55to59} ?: 0" class="count-cell">0</td>
+                    <td th:text="${row.age60Plus} ?: 0" class="count-cell">0</td>
+                    <td th:text="${row.doctoralCount} ?: 0" class="count-cell">0</td>
+                    <td th:text="${row.masterCount} ?: 0" class="count-cell">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="stat-actions">
+        <a th:href="@{/}" class="btn">返回列表</a>
+        <button class="btn btn-primary" onclick="window.print()">打印报表</button>
+    </div>
+</div>
+</body>
+</html>

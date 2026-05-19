@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教师详情 - 唐山师范学院教师花名册</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <div class="header-top">
+            <h1>唐山师范学院教师花名册</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a th:href="@{/}">首页</a> / 教师详情
+    </div>
+
+    <div class="detail-card" th:object="${staff}">
+        <h2 class="detail-title" th:text="*{name}">姓名</h2>
+        <table class="detail-table">
+            <tr><th>单位</th><td th:text="*{unit}">-</td><th>部门</th><td th:text="*{department}">-</td></tr>
+            <tr><th>姓名</th><td th:text="*{name}">-</td><th>性别</th><td th:text="*{gender}">-</td></tr>
+            <tr><th>民族</th><td th:text="*{ethnicity}">-</td><th>出生日期</th><td th:text="*{birthDate}">-</td></tr>
+            <tr><th>参加工作日期</th><td th:text="*{workDate}">-</td><th>学历</th><td th:text="*{education}">-</td></tr>
+            <tr><th>毕业院校</th><td th:text="*{graduateSchool}">-</td><th>专业</th><td th:text="*{major}">-</td></tr>
+            <tr><th>学位</th><td th:text="*{degree}">-</td><th>职称</th><td th:text="*{title}">-</td></tr>
+            <tr><th>职称取得日期</th><td th:text="*{titleDate}">-</td><th>党政职务</th><td th:text="*{politicalPost}">-</td></tr>
+            <tr><th>任职日期</th><td th:text="*{postDate}">-</td><th>行政级别</th><td th:text="*{adminLevel}">-</td></tr>
+            <tr><th>级别日期</th><td th:text="*{levelDate}">-</td><th>人员类别</th><td th:text="*{staffType}">-</td></tr>
+            <tr><th>政治面貌</th><td th:text="*{politicalStatus}">-</td><th></th><td></td></tr>
+        </table>
+        <div class="detail-actions">
+            <a th:href="@{/edit/{id}(id=${staff.id})}" class="btn btn-edit">编辑</a>
+            <a href="javascript:void(0)" class="btn btn-danger" th:onclick="'deleteStaffDetail(' + ${staff.id} + ')'">删除</a>
+            <a th:href="@{/}" class="btn">返回列表</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    function deleteStaffDetail(id) {
+        if (!confirm('确定要删除该教师信息吗？此操作不可恢复！')) return;
+        fetch('/delete/' + id, { method: 'POST' })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('删除成功');
+                    window.location.href = '/';
+                } else {
+                    alert('删除失败');
+                }
+            });
+    }
+</script>
+</body>
+</html>
